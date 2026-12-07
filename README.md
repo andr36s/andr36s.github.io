@@ -1,36 +1,19 @@
-# 🧑‍💻 Portafolio de Andrés
+# Portafolio de Andrés Gómez
 
-Bienvenido a mi portafolio. Este sitio está diseñado para mostrar mi evolución, mis proyectos y las áreas en las que actualmente me estoy formando y especializando.
+Ingeniero de Software y desarrollador Full Stack en Medellín, Colombia. Más de 4 años en Salud Electrónica construyendo sistemas ERP y aplicaciones clínicas con NestJS, Node.js, TypeScript, React y MongoDB sobre arquitectura de microservicios.
 
-## 🎯 Objetivo
+Este repositorio contiene mi sitio personal: experiencia, proyectos destacados, habilidades técnicas y certificados.
 
-Más que una simple galería de proyectos, este portafolio es una forma de documentar y compartir mi crecimiento en el mundo del desarrollo de software. Aquí podrás ver:
+## Sitio en vivo
 
-- 🚧 Proyectos terminados y en desarrollo
-- 📚 Tecnologías que domino y que estoy aprendiendo
-- 💡 Mi enfoque personal y profesional
-- 📈 Cómo he ido progresando con cada reto
+https://andr36s.github.io/
 
-## 🚀 Tecnologías que uso
+## Tecnologías del sitio
 
-- HTML5, CSS3
-- JavaScript
-- Node.js
-- MongoDB
-- Git + GitHub
-- Jira & Bitbucket Integration
-- React (en formación)
+HTML5, CSS3 y Bootstrap 5, desplegado con GitHub Pages.
 
-## 🧠 Sobre mí
+## Contacto
 
-Soy curioso, versátil y comprometido con el aprendizaje constante. Me interesa construir soluciones útiles, escribir buen código y trabajar en equipo. Disfruto compartir lo que aprendo y mejorar con cada experiencia.
-
-## 🔗 Sitio en vivo
-
-Puedes ver el portafolio desplegado aquí:  
-[https://andr36s.github.io/](https://andr36s.github.io/)
-
-## 📬 Contacto
-
-- LinkedIn: [https://www.linkedin.com/in/andr36s/](https://www.linkedin.com/in/andr36s/)
-- Email: andres40106@gmail.com
+- LinkedIn: https://www.linkedin.com/in/andr36s/
+- GitHub: https://github.com/andr36s
+- Correo: andres40106@gmail.com
