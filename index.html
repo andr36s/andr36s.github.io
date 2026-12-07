@@ -1,135 +1,174 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi"
-      crossorigin="anonymous"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Numans&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="shortcut icon" href="/media/images/favicon.png" />
-    <link rel="stylesheet" href="css/style.css" />
-    <title>Andrés Gómez | Portafolio</title>
-  </head>
-  <body>
-    <header>
-      <div class="menu">
-        <ul class="nav justify-content-end align-items-center">
-          <li class="nav-item">
-            <a class="nav-link nav-proyectos" href="./index.html">INICIO</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#proyectos">Proyectos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#certificados">Certificados</a>
-          </li>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Andrés Gómez, Ingeniero de Software y desarrollador Full Stack en Medellín: NestJS, Node.js, React, MongoDB y microservicios." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <title>Andrés Gómez | Ingeniero de Software</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { color: #23362d; }
+    section { scroll-margin-top: 110px; }
+    .header h4 { color: #355245; letter-spacing: .04em; }
+    .stack { color: #648374; font-weight: 700; }
+    .section-title { text-align: center; padding: 1em 0 .6em; }
+    .exp-item { border-left: 3px solid #355245; padding-left: 1.2em; margin-bottom: 2em; }
+    .exp-item h5 { margin-bottom: .2em; }
+    .exp-item .fecha { color: #648374; font-size: 15px; margin-bottom: .6em; }
+    .exp-item li, .lista li { font-family: "PT Sans", sans-serif; font-size: 17px; margin-bottom: .3em; }
+    .card { border: 1px solid #c9d3cc; height: 100%; }
+    .card-top { background: #355245; color: #E3E5D8; padding: 1em 1.2em; border-radius: .375rem .375rem 0 0; }
+    .card-top h5 { margin: 0; }
+    .card-text { font-size: 16px; }
+    .tag { display: inline-block; background: #E3E5D8; color: #355245; border-radius: 1em; padding: .1em .7em; margin: 0 .3em .4em 0; font-family: "PT Sans", sans-serif; font-size: 14px; }
+    .skill-row p { margin-bottom: .5em; }
+    .cert a { color: #355245; font-weight: 700; }
+    @media (max-width: 768px) { .nav-link { margin-right: 8px; font-size: 15px; } h1 { font-size: 36px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu">
+      <ul class="nav justify-content-end align-items-center">
+        <li class="nav-item"><a class="nav-link nav-proyectos" href="#inicio">INICIO</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certificados">Certificados</a></li>
+      </ul>
+    </div>
+    <div class="header text-center" id="inicio">
+      <h1>Hola, soy Andrés Gómez</h1>
+      <h4>Ingeniero de Software | Desarrollador Full Stack</h4>
+      <p class="stack">NestJS · Node.js · TypeScript · React · MongoDB · Microservicios</p>
+      <p>Medellín, Colombia</p>
+    </div>
+  </header>
+
+  <section class="container" id="sobre-mi">
+    <h2 class="section-title">Sobre mí</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <p>Ingeniero de Software con más de 4 años en Salud Electrónica: más de 2 como desarrollador Full Stack y 2 en soporte de software. Trabajo en backend con NestJS, Node.js y TypeScript sobre arquitectura de microservicios (NATS, MongoDB, Redis) y en frontend con React, construyendo sistemas ERP y aplicaciones clínicas.</p>
+        <p>Me motiva construir software útil para las personas: desde sistemas para equipos del sector salud hasta un modelo que reconoce la Lengua de Señas Colombiana. Mi curiosidad me ha llevado a aprender por mi cuenta IA, analítica de datos y cloud, y disfruto entender bien el problema antes de escribir código.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+  <section class="container" id="experiencia">
+    <h2 class="section-title">Experiencia</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="exp-item">
+          <h5>Desarrollador Full Stack · Salud Electrónica</h5>
+          <p class="fecha">Agosto 2024 – Actualmente</p>
+          <ul>
+            <li>Construcción de aplicativo ERP con módulos de facturación, pagos, cartera, nómina y centros de costos, utilizado por más de 120 usuarios y con cerca de 8.000 facturas procesadas al mes.</li>
+            <li>Optimización del proceso de reporte de facturación electrónica a la DIAN, eliminando pasos adicionales que antes requería el flujo.</li>
+            <li>Desarrollo de aplicativo de RIPS: generación, validación de reglas, estructura y errores, asociación con el XML de la factura electrónica y envío al Ministerio de Salud.</li>
+            <li>Implementación y mantenimiento de backend en microservicios con Node.js, NestJS, MongoDB, Redis, BullMQ y NATS.</li>
+            <li>Diseño de API RESTful bajo principios SOLID y arquitectura modular, documentadas con Swagger.</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <h5>Soporte de Software · Salud Electrónica</h5>
+          <p class="fecha">Agosto 2022 – Julio 2024</p>
+          <ul>
+            <li>Gestión de novedades y documentación técnica de aplicativos médicos, administrativos y del área de salud.</li>
+            <li>Revisión de incidencias mediante consola de desarrollo, MongoDB, Postman y revisión de código fuente.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+  <section class="container" id="proyectos">
+    <h2 class="section-title">Proyectos destacados</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-top"><h5>FarmaciaDobleA</h5></div>
+          <div class="card-body d-flex flex-column">
+            <p class="card-text">Sistema de domicilios para farmacia con JWT y 3 roles, inventario, facturación con IVA y pagos. Rutas de entrega con Dijkstra, detección de fraude (HMAC-SHA256, ventana deslizante) y microservicio de IA que clasifica transacciones.</p>
+            <div class="mb-3"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Python</span><span class="tag">Keras</span><span class="tag">FastAPI</span></div>
+            <a href="https://github.com/andr36s/FarmaciaDobleA" target="_blank" rel="noopener" class="btn btn-primary mt-auto">Ver repositorio</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-top"><h5>Señas LSC</h5></div>
+          <div class="card-body d-flex flex-column">
+            <p class="card-text">Reconocimiento en tiempo real de 21 letras de la Lengua de Señas Colombiana usando la cámara. Modelo ligero de 70 KB que corre sin GPU ni nube.</p>
+            <div class="mb-3"><span class="tag">Python</span><span class="tag">Keras</span><span class="tag">FastAPI</span><span class="tag">MediaPipe</span></div>
+            <a href="https://andr36s.github.io/MVP-senas-lenguaje/" target="_blank" rel="noopener" class="btn btn-primary mb-2">Ver demo</a>
+            <a href="https://github.com/andr36s/MVP-senas-lenguaje" target="_blank" rel="noopener" class="btn btn-primary mt-auto">Ver repositorio</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-top"><h5>Car Rental SaaS</h5></div>
+          <div class="card-body d-flex flex-column">
+            <p class="card-text">Plataforma de alquiler de vehículos con control de acceso por roles (RBAC), arquitectura en capas, patrones GoF y modelado C4. Proyecto en equipo.</p>
+            <div class="mb-3"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">JWT</span></div>
+            <a href="https://github.com/andr36s/AlquilerSaaS" target="_blank" rel="noopener" class="btn btn-primary mt-auto">Ver repositorio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+  <section class="container" id="habilidades">
+    <h2 class="section-title">Habilidades técnicas</h2>
+    <div class="row justify-content-center skill-row">
+      <div class="col-lg-9">
+        <p><strong>Backend:</strong> Node.js, NestJS, Express, TypeScript, JavaScript, Python, FastAPI</p>
+        <p><strong>Arquitectura:</strong> Microservicios, NATS, APIs RESTful, principios SOLID, Swagger</p>
+        <p><strong>Frontend:</strong> React</p>
+        <p><strong>Bases de datos y colas:</strong> MongoDB, Redis, BullMQ</p>
+        <p><strong>Herramientas y colaboración:</strong> Docker, Git, GitHub, Bitbucket, JIRA, Postman, metodologías ágiles</p>
+        <p><strong>Datos e IA:</strong> Power BI, Tableau, limpieza, transformación y modelado de datos, Keras, MediaPipe</p>
+        <p><strong>Normativa del sector salud:</strong> RIPS, MIPRES, facturación electrónica (DIAN), gestión de órdenes médicas</p>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+  <section class="container" id="certificados">
+    <h2 class="section-title">Formación y certificados</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <ul class="lista">
+          <li><strong>Ingeniero de Software</strong> · Institución Universitaria Pascual Bravo (2026)</li>
+          <li><strong>Tecnología en Desarrollo de Software</strong> · Institución Universitaria Pascual Bravo (2023)</li>
+        </ul>
+        <ul class="lista cert">
+          <li><a href="Certificados/MongoDB.pdf" target="_blank" rel="noopener">MongoDB</a></li>
+          <li><a href="Certificados/GIT+GitHub.pdf" target="_blank" rel="noopener">Git y GitHub</a></li>
+          <li><a href="Certificados/Competencias%20clave.pdf" target="_blank" rel="noopener">Competencias clave</a></li>
         </ul>
       </div>
-      <div class="header text-center">
-        <h1>Hola, soy Andrés Gómez</h1>
-        <h4>Desarrollador Junior</h4>
-        <p>Node.js | JavaScript | Git | MongoDB | React(En proceso)</p>
-      </div>
-    </header>
-
-    <div class="container">
-      <div class="row">
-      <div class="col-6">
-        <p>He adquirido destreza en distintas áreas de la programación con proyectos personales y empresariales. Tengo experiencia en Node.js, JavaScript, Git, MongoDB, React(En proceso). En este momento me encuentro aprendiendo stack MERN. Mi curiosidad y versatilidad me han permitido desarrollar habilidades valiosas como la gestión emocional, la observación, el análisis, la resolución de problemas y la comunicación asertiva, lo que me convierte en un profesional integral. Aspiro a dejar una huella positiva a través del desarrollo de mi vida personal y profesional.</p>
-      </div>
-      <div class="col-6">
-
-      </div>
     </div>
-    </div>
-    
-    <!-- presentación -->
-    <!-- proyectos los proyectos completos se encuentran guardados en archivos zip en la carpeta proyectos de github-->
-    <hr>
-    <div class="container" id="proyectos">
-      <h2 class="text-center" >Proyectos realizados</h2>
-      <div class="row">
-        <div class="col-4">
-          <div class="card" style="width: 18rem;">
-            <img src="https://images.unsplash.com/photo-1595234336271-178875797b4d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Proyecto 1</h5>
-              <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              <a href="#" class="btn btn-primary">Visualizar</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="card" style="width: 18rem;">
-            <img src="https://images.unsplash.com/photo-1595234336271-178875797b4d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Proyecto 2</h5>
-              <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              <a href="#" class="btn btn-primary">Visualizar</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-4">
-          <div class="card" style="width: 18rem;">
-            <img src="https://images.unsplash.com/photo-1595234336271-178875797b4d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Proyecto 3</h5>
-              <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              <a href="#" class="btn btn-primary">Visualizar</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  </section>
 
-    <!-- certificados -->
-    <hr>
-    <div class="container" id="certificados">
-      <h2 class="text-center">Certificados alcanzados</h2>
+  <footer>
+    <div class="copyright">
+      <p>
+        <a target="_blank" rel="noopener" href="mailto:andres40106@gmail.com" aria-label="Correo"><img class="icono" src="media/icono/mail_icon.svg" alt="Correo" /></a>
+        <a target="_blank" rel="noopener" href="https://github.com/andr36s" aria-label="GitHub"><img class="icono" src="media/icono/github_icon.svg" alt="GitHub" /></a>
+        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/andr36s/" aria-label="LinkedIn"><img class="icono" src="media/icono/linkedin_icon.svg" alt="LinkedIn" /></a>
+      </p>
+      <p>Andrés Gómez · Medellín, Colombia · 2026</p>
     </div>
-
-    <footer>
-      <div class="copyright">
-        <p>
-          <a
-            class="button is-medium"
-            target="_blank"
-            href="mailto:andresgomez040106@gmail.com"
-            ><img class="icono" src="media/icono/mail_icon.svg" alt=""
-          /></a>
-          <a
-            class="button is-medium"
-            target="_blank"
-            href="https://github.com/andresccc"
-            ><img class="icono" src="media/icono/github_icon.svg" alt=""
-          /></a>
-          <a
-            class="button is-medium"
-            target="_blank"
-            href="https://www.linkedin.com/in/andresccc/"
-            ><img
-              class="icono icono-doble"
-              src="media/icono/linkedin_icon.svg"
-              alt=""
-          /></a>
-        </p>
-        <p>Realizado por Andrés Gómez &copy; 2022</p>
-      </div>
-    </footer>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
-      crossorigin="anonymous"
-    ></script>
-  </body>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+</body>
 </html>
