@@ -8,7 +8,7 @@
   <meta name="author" content="Andrés Felipe Gómez Castaño" />
   <meta name="keywords" content="Ingeniero de Software, Desarrollador Full Stack, NestJS, Node.js, TypeScript, React, MongoDB, Microservicios, NATS, Redis, BullMQ, RIPS, MIPRES, facturación electrónica DIAN, ERP, software sector salud, Medellín, Colombia" />
   <link rel="canonical" href="https://andr36s.github.io/" />
-  <meta name="theme-color" content="#0a0f0d" />
+  <meta name="theme-color" content="#EEF2F6" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Andrés Gómez · Ingeniero de Software Full Stack" />
@@ -18,10 +18,9 @@
   <meta property="og:locale" content="es_CO" />
   <meta name="twitter:card" content="summary" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,471 +61,351 @@
     ]
   }
   </script>
-
   <style>
     :root {
-      --bg: #0a0f0d;
-      --bg-2: #0f1613;
-      --card: #121a17;
-      --card-2: #16211d;
-      --line: #22302b;
-      --text: #e8efe9;
-      --muted: #9aaba3;
-      --accent: #3ddc97;
-      --accent-2: #7ee8c0;
-      --accent-dim: rgba(61, 220, 151, .12);
-      --radius: 18px;
-      --maxw: 1120px;
+      --paper: #EEF2F6;
+      --sheet: #FFFFFF;
+      --ink: #14213D;
+      --ink-soft: #4A5A75;
+      --form-blue: #2449D8;
+      --marker: #FFE14D;
+      --rule: #C9D3E0;
+      --measure: 66ch;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Inter", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 17px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      font-size: 18px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background:
-        radial-gradient(900px 500px at 85% -10%, rgba(61,220,151,.13), transparent 60%),
-        radial-gradient(700px 400px at -10% 30%, rgba(61,220,151,.06), transparent 60%);
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; letter-spacing: -.02em; }
-    .mono { font-family: "JetBrains Mono", monospace; }
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-    section { padding: 96px 0; scroll-margin-top: 70px; }
-    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; display: block; }
-    .section-title { font-size: clamp(30px, 4vw, 42px); margin-bottom: 18px; }
-    .section-lead { color: var(--muted); max-width: 680px; margin-bottom: 48px; }
+    a { color: var(--form-blue); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--form-blue); outline-offset: 3px; border-radius: 4px; }
+    img { display: block; max-width: 100%; }
+    .page { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    .mark { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding: 0 2px; }
 
-    /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(10, 15, 13, .72); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-    .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 19px; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; list-style: none; font-size: 15px; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta { padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #05110b; font-weight: 600; font-size: 14px; }
-    .nav-cta:hover { background: var(--accent-2); }
+    /* Top bar */
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; font-size: 16px; }
+    .top strong { font-weight: 700; letter-spacing: -.01em; }
+    .top nav { display: flex; gap: 26px; }
+    .top nav a { color: var(--ink-soft); text-decoration: none; }
+    .top nav a:hover { color: var(--form-blue); }
 
     /* Hero */
-    .hero { padding: 88px 0 72px; }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 64px; align-items: center; }
-    .badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); background: var(--bg-2); margin-bottom: 26px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); animation: pulse 2.4s infinite; }
-    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(61,220,151,0); } }
-    .hero h1 { font-size: clamp(40px, 6vw, 66px); margin-bottom: 14px; }
-    .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero .role { font-family: "Space Grotesk", sans-serif; font-size: clamp(19px, 2.2vw, 23px); color: var(--text); opacity: .9; margin-bottom: 20px; }
-    .hero p.lead { color: var(--muted); font-size: 18px; max-width: 560px; margin-bottom: 34px; }
-    .hero p.lead strong { color: var(--text); font-weight: 600; }
-    .btns { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: transform .2s, background .2s, border-color .2s; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #05110b; }
-    .btn-primary:hover { background: var(--accent-2); }
-    .btn-ghost { border: 1px solid var(--line); background: var(--bg-2); }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .btn svg { width: 18px; height: 18px; }
-    .hero-photo { position: relative; justify-self: end; width: 100%; max-width: 400px; }
-    .hero-photo::before { content: ""; position: absolute; inset: -14px; border-radius: 30px; background: linear-gradient(140deg, var(--accent), transparent 55%); opacity: .55; filter: blur(2px); }
-    .hero-photo img { position: relative; border-radius: 24px; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; width: 100%; border: 1px solid var(--line); }
-    .photo-tag { position: absolute; left: -26px; bottom: 34px; background: rgba(15,22,19,.92); border: 1px solid var(--line); backdrop-filter: blur(8px); padding: 12px 16px; border-radius: 14px; font-size: 13px; }
-    .photo-tag b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 15px; color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1fr 470px; gap: 72px; align-items: center; padding: 56px 0 104px; }
+    .hero h1 { font-size: clamp(56px, 8.4vw, 112px); font-weight: 800; line-height: .92; letter-spacing: -.045em; font-variation-settings: "opsz" 96; }
+    .hero .role { font-size: clamp(20px, 2vw, 24px); font-weight: 500; margin: 22px 0 26px; letter-spacing: -.01em; }
+    .hero .intro { color: var(--ink-soft); max-width: 46ch; font-size: 19px; margin-bottom: 34px; }
+    .hero .intro b { color: var(--ink); font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-block; padding: 13px 22px; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); }
+    .button:hover { background: var(--ink); color: var(--paper); }
+    .button.solid { background: var(--ink); color: var(--paper); }
+    .button.solid:hover { background: var(--form-blue); border-color: var(--form-blue); }
 
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 72px; }
-    .stat { background: var(--bg-2); padding: 26px 24px; }
-    .stat .num { font-family: "Space Grotesk", sans-serif; font-size: 36px; font-weight: 700; color: var(--text); }
-    .stat .num em { font-style: normal; color: var(--accent); }
-    .stat .lbl { color: var(--muted); font-size: 14px; }
-
-    /* About */
-    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
-    .about-text p { color: var(--muted); margin-bottom: 18px; }
-    .about-text p strong { color: var(--text); font-weight: 600; }
-    .about-side { display: grid; gap: 16px; }
-    .about-photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-    .about-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-    .facts { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-    .facts li { list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
-    .facts li:last-child { border-bottom: 0; }
-    .facts span { color: var(--muted); }
-    .facts b { font-weight: 500; text-align: right; }
-
-    /* Experience */
-    .timeline { position: relative; display: grid; gap: 28px; }
-    .job { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; position: relative; }
-    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-    .job h3 { font-size: 23px; }
-    .job .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); background: var(--accent-dim); padding: 4px 12px; border-radius: 999px; align-self: center; }
-    .job .org { color: var(--muted); margin-bottom: 20px; }
-    .job ul { list-style: none; display: grid; gap: 12px; }
-    .job li { position: relative; padding-left: 24px; color: #cbd6d0; }
-    .job li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
-    .job li strong { color: var(--text); font-weight: 600; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .chip { font-family: "JetBrains Mono", monospace; font-size: 12.5px; padding: 5px 11px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); color: var(--accent-2); }
-
-    /* Projects */
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
-    .project:hover { transform: translateY(-6px); border-color: rgba(61,220,151,.5); }
-    .project-visual { height: 150px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, #12261e, #0d1512); display: grid; place-items: center; }
-    .project-visual .glyph { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent-2); opacity: .9; text-align: left; line-height: 1.7; padding: 0 22px; width: 100%; }
-    .project-visual .glyph i { font-style: normal; color: var(--muted); }
-    .project-visual .tag { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; background: var(--accent); color: #05110b; padding: 4px 10px; border-radius: 999px; }
-    .project-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
-    .project h3 { font-size: 22px; margin-bottom: 4px; }
-    .project .kind { color: var(--accent); font-size: 13px; font-family: "JetBrains Mono", monospace; margin-bottom: 14px; }
-    .project p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
-    .project .chips { margin-top: 0; margin-bottom: 22px; }
-    .project-links { margin-top: auto; display: flex; gap: 18px; font-weight: 600; font-size: 15px; }
-    .project-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
-    .project-links a:hover { color: var(--accent-2); }
-
-    /* Stack */
-    .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .stack-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-    .stack-card h3 { font-size: 17px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-    .stack-card h3 .ic { width: 32px; height: 32px; border-radius: 9px; background: var(--accent-dim); color: var(--accent); display: grid; place-items: center; font-size: 15px; }
-    .stack-card .chips { margin-top: 0; }
-
-    /* Health domain */
-    .domain { background: linear-gradient(135deg, #10241b, #0c1411); border: 1px solid rgba(61,220,151,.3); border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; }
-    .domain h2 { font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 14px; }
-    .domain p { color: var(--muted); }
-    .domain-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .domain-item { background: rgba(10,15,13,.6); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-    .domain-item b { font-family: "Space Grotesk", sans-serif; font-size: 18px; display: block; color: var(--text); }
-    .domain-item span { font-size: 14px; color: var(--muted); }
-
-    /* Education */
-    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .edu { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-    .edu h3 { font-size: 19px; margin-bottom: 18px; }
-    .edu-item { padding: 14px 0; border-bottom: 1px dashed var(--line); }
-    .edu-item:last-child { border-bottom: 0; }
-    .edu-item b { display: block; font-weight: 600; }
-    .edu-item span { color: var(--muted); font-size: 15px; }
-    .edu-item a { color: var(--accent); font-weight: 600; }
-
-    /* Contact */
-    .contact { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 72px 32px; position: relative; overflow: hidden; }
-    .contact::before { content: ""; position: absolute; width: 520px; height: 520px; left: 50%; top: -260px; transform: translateX(-50%); background: radial-gradient(circle, rgba(61,220,151,.18), transparent 65%); }
-    .contact h2 { font-size: clamp(30px, 4.5vw, 46px); margin-bottom: 16px; position: relative; }
-    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 34px; position: relative; }
-    .contact .btns { justify-content: center; position: relative; }
-
-    footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 28px; }
-    footer a:hover { color: var(--accent); }
-
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .dot { animation: none; } }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid, .about-grid, .domain { grid-template-columns: 1fr; }
-      .hero-photo { justify-self: center; max-width: 300px; order: -1; margin-bottom: 18px; }
-      .photo-tag { left: 50%; transform: translateX(-50%); bottom: -18px; white-space: nowrap; }
-      .projects, .stack-grid { grid-template-columns: 1fr 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-      .domain { padding: 32px; }
+    /* The record sheet */
+    .record { position: relative; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(20,33,61,.35); transform: rotate(1.2deg); }
+    .record-head { display: flex; gap: 18px; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--rule); }
+    .record-head img { width: 120px; height: 150px; object-fit: cover; object-position: 50% 30%; border-radius: 3px; border: 1px solid var(--rule); }
+    .record-head .file { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+    .record-head .who { font-weight: 700; font-size: 20px; line-height: 1.2; }
+    .code { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; line-height: 1.85; padding: 14px 0 18px; counter-reset: ln; }
+    .code .l { display: grid; grid-template-columns: 34px 22px 1fr; padding-right: 18px; white-space: pre-wrap; }
+    .code .l::before { counter-increment: ln; content: counter(ln); color: #A3AFC2; text-align: right; padding-right: 10px; }
+    .code .ok { color: #1E7A4E; opacity: 0; }
+    .code .k { color: var(--form-blue); }
+    .code .s { color: var(--ink); }
+    .code .p { color: var(--ink-soft); }
+    .record-foot { border-top: 1px dashed var(--rule); padding: 12px 20px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; }
+    .stamp {
+      position: absolute; right: 18px; bottom: 14px; background: rgba(255,255,255,.6);
+      border: 3px solid var(--form-blue); color: var(--form-blue); border-radius: 8px;
+      padding: 8px 14px 6px; transform: rotate(-11deg);
+      font-weight: 800; font-size: 22px; letter-spacing: .02em; line-height: 1.05; text-align: center;
+      mix-blend-mode: multiply; opacity: 0;
     }
-    @media (max-width: 640px) {
-      body { font-size: 16px; }
-      section { padding: 72px 0; }
-      .hero { padding-top: 40px; }
-      .hero-photo { max-width: 240px; }
-      .projects, .stack-grid, .edu-grid, .domain-list { grid-template-columns: 1fr; }
-      .job { padding: 24px; }
-      .stat .num { font-size: 30px; }
+    .stamp small { display: block; font-weight: 500; font-size: 12px; letter-spacing: 0; }
+
+    /* Load sequence: lines get checked, then the stamp lands */
+    .is-validating .code .ok { animation: tick .25s ease forwards; animation-delay: calc(var(--i) * 90ms + 300ms); }
+    .is-validating .stamp { animation: stamp .35s cubic-bezier(.2,1.6,.4,1) forwards; animation-delay: calc(var(--n) * 90ms + 500ms); }
+    @keyframes tick { to { opacity: 1; } }
+    @keyframes stamp { 0% { opacity: 0; transform: rotate(-11deg) scale(1.8); } 100% { opacity: .92; transform: rotate(-11deg) scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .is-validating .code .ok, .is-validating .stamp { animation: none; opacity: 1; }
+      .stamp { opacity: .92; } .code .ok { opacity: 1; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Sections as form blocks */
+    section { padding: 88px 0; border-top: 2px solid var(--ink); }
+    .block { display: grid; grid-template-columns: 260px 1fr; gap: 48px; }
+    .block > h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; position: sticky; top: 24px; align-self: start; }
+    .block > h2 span { display: block; font-size: 16px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0; margin-top: 8px; line-height: 1.45; }
+    .prose p { max-width: var(--measure); margin-bottom: 18px; }
+    .prose p:last-child { margin-bottom: 0; }
+
+    .about { display: block; }
+    .about:has(#foto-secundaria) { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
+    .about figure img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px; }
+
+    .fields { display: grid; }
+    .field { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .field:first-child { padding-top: 0; }
+    .field dt { color: var(--ink-soft); font-size: 16px; padding-top: 2px; }
+    .field dd { max-width: var(--measure); }
+
+    .job + .job { margin-top: 56px; }
+    .job h3 { font-size: 26px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; margin-bottom: 18px; }
+    .job ul { list-style: none; }
+    .job li { padding-left: 20px; position: relative; margin-bottom: 10px; max-width: var(--measure); }
+    .job li::before { content: ""; position: absolute; left: 0; top: .72em; width: 9px; height: 2px; background: var(--ink); }
+
+    .project { padding: 34px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 220px; gap: 32px; }
+    .project:first-child { padding-top: 0; }
+    .project h3 { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 6px; }
+    .project .what { color: var(--ink-soft); margin-bottom: 12px; }
+    .project p { max-width: var(--measure); }
+    .project .side { font-size: 15.5px; color: var(--ink-soft); }
+    .project .side b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+    .project .side p { margin-bottom: 14px; }
+    .project .side a { display: block; font-weight: 600; margin-bottom: 4px; }
+
+    .checks { list-style: none; font-family: "IBM Plex Mono", monospace; font-size: 15px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 20px 22px; margin-top: 26px; max-width: 720px; }
+    .checks li { display: grid; grid-template-columns: 26px 210px 1fr; gap: 6px; padding: 7px 0; }
+    .checks li + li { border-top: 1px dashed var(--rule); }
+    .checks .ok { color: #1E7A4E; }
+    .checks b { font-weight: 500; color: var(--form-blue); }
+    .checks span:last-child { color: var(--ink-soft); font-family: "Bricolage Grotesque", sans-serif; font-size: 16px; }
+
+    .contact-line { font-size: clamp(28px, 4.4vw, 52px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+    .contact-line a { color: var(--ink); text-decoration-color: var(--marker); text-decoration-thickness: 8px; text-underline-offset: 2px; }
+    .contact-line a:hover { color: var(--form-blue); }
+    footer { padding: 36px 0 56px; color: var(--ink-soft); font-size: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 56px; padding-top: 24px; }
+      .record { max-width: 470px; transform: rotate(.8deg); }
+      .block { grid-template-columns: 1fr; gap: 28px; }
+      .block > h2 { position: static; }
+      .about:has(#foto-secundaria) { grid-template-columns: 1fr; }
+      .about figure { max-width: 320px; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 17px; }
+      .top nav { display: none; }
+      section { padding: 64px 0; }
+      .field, .project { grid-template-columns: 1fr; gap: 6px; }
+      .checks li { grid-template-columns: 24px 1fr; }
+      .checks span:last-child { grid-column: 2; }
+      .code { font-size: 12px; }
+      .code .l { grid-template-columns: 26px 18px 1fr; padding-right: 12px; }
+      .stamp { font-size: 18px; right: 10px; }
+      .record-head img { width: 96px; height: 120px; }
     }
   </style>
 </head>
 <body>
-  <nav aria-label="Navegación principal">
-    <div class="wrap">
-      <a href="#inicio" class="logo">andrés<span>.</span>gómez</a>
-      <ul class="nav-links">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#experiencia">Experiencia</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#formacion">Formación</a></li>
-      </ul>
-      <a href="#contacto" class="nav-cta">Contáctame</a>
-    </div>
-  </nav>
-
-  <main>
-    <!-- HERO -->
-    <header class="hero" id="inicio">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <span class="badge"><span class="dot" aria-hidden="true"></span> Software para el sector salud · Medellín, Colombia</span>
-            <h1>Hola, soy <span class="grad">Andrés Gómez</span></h1>
-            <p class="role">Ingeniero de Software · Desarrollador Full Stack</p>
-            <p class="lead">Construyo <strong>sistemas ERP y aplicaciones clínicas</strong> para el sector salud colombiano, con <strong>NestJS, Node.js y React</strong> sobre arquitectura de <strong>microservicios</strong>.</p>
-            <div class="btns">
-              <a href="#proyectos" class="btn btn-primary">Ver proyectos
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/andr36s/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-              <a href="https://github.com/andr36s" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
-            </div>
-          </div>
-          <div class="hero-photo">
-            <img src="media/andres-gomez.jpg" alt="Foto de Andrés Gómez, Ingeniero de Software" width="640" height="800" fetchpriority="high" />
-            <div class="photo-tag"><b>+4 años</b>en software para salud</div>
-          </div>
-        </div>
-
-        <div class="stats reveal" aria-label="Datos clave">
-          <div class="stat"><div class="num"><em>+</em>4</div><div class="lbl">años en Salud Electrónica</div></div>
-          <div class="stat"><div class="num"><em>+</em>120</div><div class="lbl">usuarios en el ERP que construyo</div></div>
-          <div class="stat"><div class="num">~8.000</div><div class="lbl">facturas procesadas al mes</div></div>
-          <div class="stat"><div class="num">2</div><div class="lbl">aplicativos construidos: ERP y RIPS</div></div>
-        </div>
-      </div>
+  <div class="page">
+    <header class="top">
+      <strong>Andrés Gómez</strong>
+      <nav aria-label="Secciones">
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </header>
 
-    <!-- SOBRE MÍ -->
-    <section id="sobre-mi">
-      <div class="wrap">
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <span class="eyebrow">// Sobre mí</span>
-            <h2 class="section-title">Software útil para las personas</h2>
-            <p>Soy <strong>Ingeniero de Software</strong> egresado de la Institución Universitaria Pascual Bravo, con más de 4 años en <strong>Salud Electrónica</strong>: más de 2 como desarrollador Full Stack y 2 en soporte de software. Empezar en soporte me enseñó a construir pensando en quien usa el sistema todos los días.</p>
-            <p>Trabajo en backend con <strong>NestJS, Node.js y TypeScript</strong> sobre arquitectura de microservicios (NATS, MongoDB, Redis, BullMQ) y en frontend con <strong>React</strong>. He construido un ERP con módulos de facturación, pagos, cartera, nómina y centros de costos, y he desarrollado el aplicativo de RIPS que se integra con la facturación electrónica y el Ministerio de Salud.</p>
-            <p>Me motiva construir software útil para las personas: desde sistemas para equipos del sector salud hasta un modelo que reconoce la Lengua de Señas Colombiana. Mi curiosidad me ha llevado a aprender por mi cuenta IA, analítica de datos y cloud, y disfruto entender bien el problema antes de escribir código.</p>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Andrés<br />Gómez</h1>
+          <p class="role">Ingeniero de Software, desarrollador Full Stack</p>
+          <p class="intro">Construyo el software con el que trabajan equipos del sector salud en Colombia: <b>un ERP, el aplicativo de RIPS</b> y la integración con la facturación electrónica. Backend en NestJS y Node.js sobre microservicios, frontend en React.</p>
+          <div class="links">
+            <a class="button solid" href="#proyectos">Ver proyectos</a>
+            <a class="button" href="https://www.linkedin.com/in/andr36s/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="button" href="https://github.com/andr36s" target="_blank" rel="noopener">GitHub</a>
           </div>
-          <aside class="about-side reveal">
-            <!-- Espacio para una segunda foto (por ejemplo, trabajando). Sube el archivo como media/andres-trabajando.jpg y aparecerá aquí. -->
-            <figure class="about-photo" id="foto-secundaria">
+        </div>
+
+        <figure class="record" aria-label="Resumen de mi perfil en formato de registro">
+          <div class="record-head">
+            <img src="media/andres-gomez.jpg" alt="Foto de Andrés Gómez" width="640" height="800" fetchpriority="high" />
+            <div>
+              <div class="file">perfil/andres-gomez.json</div>
+              <div class="who">Andrés Felipe Gómez Castaño</div>
+            </div>
+          </div>
+          <div class="code" aria-hidden="true">
+            <div class="l" style="--i:0"><span class="ok">✓</span><span class="p">{</span></div>
+            <div class="l" style="--i:1"><span class="ok">✓</span><span>  <span class="k">"cargo"</span><span class="p">:</span> <span class="s">"Desarrollador Full Stack"</span><span class="p">,</span></span></div>
+            <div class="l" style="--i:2"><span class="ok">✓</span><span>  <span class="k">"empresa"</span><span class="p">:</span> <span class="s">"Salud Electrónica"</span><span class="p">,</span></span></div>
+            <div class="l" style="--i:3"><span class="ok">✓</span><span>  <span class="k">"experiencia"</span><span class="p">:</span> <span class="s">"4 años"</span><span class="p">,</span></span></div>
+            <div class="l" style="--i:4"><span class="ok">✓</span><span>  <span class="k">"construye"</span><span class="p">:</span> <span class="p">[</span><span class="s">"ERP"</span><span class="p">,</span> <span class="s">"RIPS"</span><span class="p">],</span></span></div>
+            <div class="l" style="--i:5"><span class="ok">✓</span><span>  <span class="k">"usuarios_erp"</span><span class="p">:</span> <span class="s">120</span><span class="p">,</span></span></div>
+            <div class="l" style="--i:6"><span class="ok">✓</span><span>  <span class="k">"facturas_mes"</span><span class="p">:</span> <span class="s">8000</span><span class="p">,</span></span></div>
+            <div class="l" style="--i:7"><span class="ok">✓</span><span>  <span class="k">"stack"</span><span class="p">:</span> <span class="p">[</span><span class="s">"NestJS"</span><span class="p">,</span> <span class="s">"Node.js"</span><span class="p">,</span> <span class="s">"React"</span><span class="p">,</span> <span class="s">"NATS"</span><span class="p">],</span></span></div>
+            <div class="l" style="--i:8"><span class="ok">✓</span><span>  <span class="k">"ciudad"</span><span class="p">:</span> <span class="s">"Medellín"</span></span></div>
+            <div class="l" style="--i:9"><span class="ok">✓</span><span class="p">}</span></div>
+          </div>
+          <div class="record-foot"><span>validar(perfil)</span></div>
+          <div class="stamp" style="--n:10">VALIDADO<small>0 errores</small></div>
+        </figure>
+      </div>
+
+      <section id="sobre-mi">
+        <div class="block">
+          <h2>Sobre mí</h2>
+          <div class="about">
+            <div class="prose">
+              <p>Soy Ingeniero de Software egresado de la Institución Universitaria Pascual Bravo. Llevo más de 4 años en Salud Electrónica: empecé en soporte, atendiendo las incidencias de quienes usaban nuestros aplicativos, y hoy construyo esos sistemas como desarrollador Full Stack.</p>
+              <p>Ese camino me dejó una costumbre: entender bien el problema antes de escribir código. En el sector salud un dato mal validado significa una factura rechazada o un reporte devuelto por el Ministerio, así que me importa que las cosas funcionen para la persona que las usa a diario.</p>
+              <p>Fuera del trabajo me interesa la IA aplicada. Mi proyecto favorito reconoce la Lengua de Señas Colombiana con la cámara del computador.</p>
+            </div>
+            <!-- Espacio para una segunda foto: sube media/andres-trabajando.jpg y aparecerá aquí. -->
+            <figure id="foto-secundaria">
               <img src="media/andres-trabajando.jpg" alt="Andrés Gómez trabajando" loading="lazy" onerror="this.closest('figure').remove()" />
             </figure>
-            <ul class="facts">
-              <li><span>Rol actual</span><b>Desarrollador Full Stack</b></li>
-              <li><span>Empresa</span><b>Salud Electrónica</b></li>
-              <li><span>Sector</span><b>Salud · ERP</b></li>
-              <li><span>Ubicación</span><b>Medellín, Colombia</b></li>
-              <li><span>Idiomas</span><b>Español nativo · Inglés básico</b></li>
-            </ul>
-          </aside>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- EXPERIENCIA -->
-    <section id="experiencia">
-      <div class="wrap">
-        <span class="eyebrow">// Experiencia</span>
-        <h2 class="section-title">Dónde he trabajado</h2>
-        <p class="section-lead">Toda mi trayectoria ha sido en Salud Electrónica: empecé en soporte y hoy construyo los sistemas que antes soportaba.</p>
-        <div class="timeline">
-          <article class="job reveal">
-            <div class="job-head">
-              <h3>Desarrollador Full Stack</h3>
-              <span class="when">Ago 2024 — Actualidad</span>
-            </div>
-            <p class="org">Salud Electrónica · Medellín</p>
-            <ul>
-              <li><strong>Construcción de aplicativo ERP</strong> con módulos de facturación, pagos, cartera, nómina y centros de costos, utilizado por más de 120 usuarios y con cerca de 8.000 facturas procesadas al mes.</li>
-              <li><strong>Optimización del reporte de facturación electrónica a la DIAN</strong>, eliminando pasos adicionales que antes requería el flujo.</li>
-              <li><strong>Desarrollo de aplicativo de RIPS</strong> (Registros Individuales de Prestación de Servicios de Salud): generación, validación de reglas, estructura y errores, asociación con el XML de la factura electrónica y envío al Ministerio de Salud.</li>
-              <li><strong>Implementación y mantenimiento de backend en microservicios</strong> con Node.js, NestJS, MongoDB, Redis, BullMQ y comunicación vía NATS.</li>
-              <li><strong>Diseño de API RESTful</strong> bajo principios SOLID y arquitectura modular, documentadas con Swagger.</li>
-            </ul>
-            <div class="chips">
-              <span class="chip">NestJS</span><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">BullMQ</span><span class="chip">NATS</span><span class="chip">React</span><span class="chip">Swagger</span>
-            </div>
-          </article>
-          <article class="job reveal">
-            <div class="job-head">
-              <h3>Soporte de Software</h3>
-              <span class="when">Ago 2022 — Jul 2024</span>
-            </div>
-            <p class="org">Salud Electrónica · Medellín</p>
-            <ul>
-              <li>Gestión de novedades y documentación técnica de aplicativos médicos, administrativos y del área de salud.</li>
-              <li>Revisión de incidencias mediante consola de desarrollo, MongoDB, Postman y revisión de código fuente.</li>
-            </ul>
-            <div class="chips">
-              <span class="chip">MongoDB</span><span class="chip">Postman</span><span class="chip">Debugging</span><span class="chip">Documentación técnica</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section id="proyectos">
-      <div class="wrap">
-        <span class="eyebrow">// Proyectos</span>
-        <h2 class="section-title">Proyectos destacados</h2>
-        <p class="section-lead">Proyectos personales y académicos donde exploro algoritmos, seguridad, arquitectura e inteligencia artificial aplicada.</p>
-        <div class="projects">
-          <article class="project reveal">
-            <div class="project-visual" aria-hidden="true">
-              <div class="glyph">
-                <i>// ruta más corta</i><br />dijkstra(sede, comuna)<br /><i>// firma del pago</i><br />hmacSHA256(tx, secret)
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>FarmaciaDobleA</h3>
-              <div class="kind">Full Stack · IA · Seguridad</div>
-              <p>Sistema de domicilios para farmacia con JWT y 3 roles, inventario, facturación con IVA y pagos. Calcula rutas de entrega con Dijkstra, detecta fraude (HMAC-SHA256, ventana deslizante) e incluye un microservicio de IA que clasifica transacciones.</p>
-              <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Python</span><span class="chip">Keras</span><span class="chip">FastAPI</span></div>
-              <div class="project-links">
-                <a href="https://github.com/andr36s/FarmaciaDobleA" target="_blank" rel="noopener">Código ↗</a>
-              </div>
-            </div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual" aria-hidden="true">
-              <span class="tag">Demo en vivo</span>
-              <div class="glyph">
-                <i>// 21 letras · LSC</i><br />model.predict(landmarks)<br /><i>// modelo de 70 KB</i><br />→ "H" · "O" · "L" · "A"
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Señas LSC</h3>
-              <div class="kind">IA aplicada · Accesibilidad</div>
-              <p>Reconocimiento en tiempo real de 21 letras de la Lengua de Señas Colombiana usando la cámara. Modelo ligero de 70 KB que corre sin GPU ni nube.</p>
-              <div class="chips"><span class="chip">Python</span><span class="chip">Keras</span><span class="chip">FastAPI</span><span class="chip">MediaPipe</span></div>
-              <div class="project-links">
-                <a href="https://andr36s.github.io/MVP-senas-lenguaje/" target="_blank" rel="noopener">Probar demo ↗</a>
-                <a href="https://github.com/andr36s/MVP-senas-lenguaje" target="_blank" rel="noopener">Código ↗</a>
-              </div>
-            </div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual" aria-hidden="true">
-              <div class="glyph">
-                <i>// control de acceso</i><br />authorize(role, "reservas")<br /><i>// arquitectura</i><br />C4 · capas · GoF
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Car Rental SaaS</h3>
-              <div class="kind">Arquitectura · Trabajo en equipo</div>
-              <p>Plataforma de alquiler de vehículos con control de acceso por roles (RBAC), arquitectura en capas, patrones GoF y modelado C4. Proyecto en equipo.</p>
-              <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">JWT</span></div>
-              <div class="project-links">
-                <a href="https://github.com/andr36s/AlquilerSaaS" target="_blank" rel="noopener">Código ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DOMINIO SALUD -->
-    <section id="sector-salud" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="domain reveal">
+      <section id="experiencia">
+        <div class="block">
+          <h2>Experiencia<span>Toda en Salud Electrónica, Medellín.</span></h2>
           <div>
-            <span class="eyebrow">// Conocimiento del sector</span>
-            <h2>Entiendo la normativa del sector salud colombiano</h2>
-            <p>Además del código, conozco las reglas del negocio: cómo se reportan los servicios de salud, cómo se valida una factura electrónica y qué exige el Ministerio de Salud.</p>
-          </div>
-          <div class="domain-list">
-            <div class="domain-item"><b>RIPS</b><span>Generación, validación y envío al Ministerio de Salud</span></div>
-            <div class="domain-item"><b>Facturación electrónica</b><span>Reporte a la DIAN y XML de la factura</span></div>
-            <div class="domain-item"><b>MIPRES</b><span>Prescripción de servicios y tecnologías en salud</span></div>
-            <div class="domain-item"><b>Órdenes médicas</b><span>Gestión de órdenes en aplicaciones clínicas</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <article class="job">
+              <dl class="fields">
+                <div class="field"><dt>Cargo</dt><dd><h3>Desarrollador Full Stack</h3></dd></div>
+                <div class="field"><dt>Periodo</dt><dd>Agosto 2024 a hoy</dd></div>
+                <div class="field"><dt>Qué hago</dt><dd>
+                  <ul>
+                    <li>Construí el aplicativo ERP desde el inicio: facturación, pagos, cartera, nómina y centros de costos. Lo usan más de 120 personas y procesa cerca de 8.000 facturas al mes.</li>
+                    <li>Optimicé el reporte de facturación electrónica a la DIAN y eliminé pasos que antes había que hacer a mano.</li>
+                    <li>Desarrollo el aplicativo de RIPS: generación, validación de reglas, estructura y errores, asociación con el XML de la factura y envío al Ministerio de Salud.</li>
+                    <li>Mantengo el backend en microservicios con NestJS, Node.js, MongoDB, Redis, BullMQ y comunicación por NATS.</li>
+                    <li>Diseño APIs REST con principios SOLID y arquitectura modular, documentadas en Swagger.</li>
+                  </ul>
+                </dd></div>
+              </dl>
+            </article>
+            <article class="job">
+              <dl class="fields">
+                <div class="field"><dt>Cargo</dt><dd><h3>Soporte de software</h3></dd></div>
+                <div class="field"><dt>Periodo</dt><dd>Agosto 2022 a julio 2024</dd></div>
+                <div class="field"><dt>Qué hacía</dt><dd>
+                  <ul>
+                    <li>Gestionaba novedades y documentación técnica de aplicativos médicos, administrativos y del área de salud.</li>
+                    <li>Revisaba incidencias con la consola de desarrollo, MongoDB, Postman y el código fuente.</li>
+                  </ul>
+                </dd></div>
+              </dl>
+            </article>
 
-    <!-- STACK -->
-    <section id="stack" style="padding-top: 0;">
-      <div class="wrap">
-        <span class="eyebrow">// Stack</span>
-        <h2 class="section-title">Habilidades técnicas</h2>
-        <p class="section-lead">Las herramientas con las que trabajo a diario y las que he aprendido por mi cuenta.</p>
-        <div class="stack-grid">
-          <div class="stack-card reveal"><h3><span class="ic">⚙</span>Backend</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">FastAPI</span></div></div>
-          <div class="stack-card reveal"><h3><span class="ic">◇</span>Arquitectura</h3><div class="chips"><span class="chip">Microservicios</span><span class="chip">NATS</span><span class="chip">APIs RESTful</span><span class="chip">SOLID</span><span class="chip">Swagger</span></div></div>
-          <div class="stack-card reveal"><h3><span class="ic">▤</span>Datos y colas</h3><div class="chips"><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">BullMQ</span></div></div>
-          <div class="stack-card reveal"><h3><span class="ic">◐</span>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
-          <div class="stack-card reveal"><h3><span class="ic">⌘</span>Herramientas</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Bitbucket</span><span class="chip">JIRA</span><span class="chip">Postman</span><span class="chip">Metodologías ágiles</span></div></div>
-          <div class="stack-card reveal"><h3><span class="ic">✦</span>Datos e IA</h3><div class="chips"><span class="chip">Keras</span><span class="chip">MediaPipe</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Modelado de datos</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FORMACIÓN -->
-    <section id="formacion" style="padding-top: 0;">
-      <div class="wrap">
-        <span class="eyebrow">// Formación</span>
-        <h2 class="section-title">Educación y certificados</h2>
-        <div class="edu-grid" style="margin-top: 36px;">
-          <div class="edu reveal">
-            <h3>Educación</h3>
-            <div class="edu-item"><b>Ingeniero de Software</b><span>Institución Universitaria Pascual Bravo · 2021 – 2026</span></div>
-            <div class="edu-item"><b>Tecnología en Desarrollo de Software</b><span>Institución Universitaria Pascual Bravo · 2021 – 2023</span></div>
-          </div>
-          <div class="edu reveal">
-            <h3>Certificados</h3>
-            <div class="edu-item"><b>MongoDB</b><a href="Certificados/MongoDB.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></div>
-            <div class="edu-item"><b>Git y GitHub</b><a href="Certificados/GIT+GitHub.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></div>
-            <div class="edu-item"><b>Competencias clave</b><a href="Certificados/Competencias%20clave.pdf" target="_blank" rel="noopener">Ver certificado ↗</a></div>
+            <ul class="checks" aria-label="Normativa del sector salud que conozco">
+              <li><span class="ok">✓</span><b>RIPS</b><span>Generación, validación y envío al Ministerio de Salud</span></li>
+              <li><span class="ok">✓</span><b>Factura electrónica</b><span>Reporte a la DIAN y XML de la factura</span></li>
+              <li><span class="ok">✓</span><b>MIPRES</b><span>Prescripción de servicios y tecnologías en salud</span></li>
+              <li><span class="ok">✓</span><b>Órdenes médicas</b><span>Gestión de órdenes en aplicaciones clínicas</span></li>
+            </ul>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="contact reveal">
-          <span class="eyebrow">// Contacto</span>
-          <h2>¿Hablamos?</h2>
-          <p>Si quieres saber más de mi trabajo, de alguno de mis proyectos o conversar sobre desarrollo backend y software para salud, escríbeme.</p>
-          <div class="btns">
-            <a href="mailto:andres40106@gmail.com" class="btn btn-primary">andres40106@gmail.com</a>
-            <a href="https://www.linkedin.com/in/andr36s/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
-            <a href="https://github.com/andr36s" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+      <section id="proyectos">
+        <div class="block">
+          <h2>Proyectos<span>Personales y académicos, con el código abierto en GitHub.</span></h2>
+          <div>
+            <article class="project">
+              <div>
+                <h3>Señas LSC</h3>
+                <p class="what">Reconocimiento de la Lengua de Señas Colombiana</p>
+                <p>Reconoce en tiempo real 21 letras del abecedario de señas usando la cámara del computador. El modelo pesa 70 KB y corre sin GPU ni conexión a la nube.</p>
+              </div>
+              <div class="side">
+                <p><b>Hecho con</b>Python, Keras, FastAPI y MediaPipe</p>
+                <a href="https://andr36s.github.io/MVP-senas-lenguaje/" target="_blank" rel="noopener">Probar la demo</a>
+                <a href="https://github.com/andr36s/MVP-senas-lenguaje" target="_blank" rel="noopener">Ver el código</a>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>FarmaciaDobleA</h3>
+                <p class="what">Domicilios para una farmacia de Medellín</p>
+                <p>Sistema con inicio de sesión JWT y tres roles, inventario, facturas con IVA y pagos. Calcula la ruta de cada entrega con Dijkstra, detecta fraude con firmas HMAC-SHA256 y una ventana deslizante, y un microservicio de IA clasifica cada transacción.</p>
+              </div>
+              <div class="side">
+                <p><b>Hecho con</b>React, Node.js, Express, MongoDB, Python, Keras y FastAPI</p>
+                <a href="https://github.com/andr36s/FarmaciaDobleA" target="_blank" rel="noopener">Ver el código</a>
+              </div>
+            </article>
+            <article class="project">
+              <div>
+                <h3>Car Rental SaaS</h3>
+                <p class="what">Plataforma de alquiler de vehículos, en equipo</p>
+                <p>Control de acceso por roles (RBAC), arquitectura en capas, patrones de diseño GoF y documentación con el modelo C4.</p>
+              </div>
+              <div class="side">
+                <p><b>Hecho con</b>React, Node.js, Express, MongoDB y JWT</p>
+                <a href="https://github.com/andr36s/AlquilerSaaS" target="_blank" rel="noopener">Ver el código</a>
+              </div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Andrés Felipe Gómez Castaño · Medellín, Colombia</span>
-      <span><a href="https://github.com/andr36s/andr36s.github.io" target="_blank" rel="noopener">Código de este sitio ↗</a></span>
-    </div>
-  </footer>
+      <section id="habilidades">
+        <div class="block">
+          <h2>Habilidades</h2>
+          <dl class="fields">
+            <div class="field"><dt>Backend</dt><dd>Node.js, NestJS, Express, TypeScript, JavaScript, Python, FastAPI</dd></div>
+            <div class="field"><dt>Arquitectura</dt><dd>Microservicios, NATS, APIs REST, principios SOLID, Swagger</dd></div>
+            <div class="field"><dt>Datos y colas</dt><dd>MongoDB, Redis, BullMQ</dd></div>
+            <div class="field"><dt>Frontend</dt><dd>React, HTML, CSS</dd></div>
+            <div class="field"><dt>Herramientas</dt><dd>Docker, Git, GitHub, Bitbucket, JIRA, Postman, metodologías ágiles</dd></div>
+            <div class="field"><dt>Datos e IA</dt><dd>Keras, MediaPipe, Power BI, Tableau, modelado de datos</dd></div>
+            <div class="field"><dt>Idiomas</dt><dd>Español nativo, inglés básico (lectura de documentación técnica)</dd></div>
+          </dl>
+        </div>
+      </section>
 
+      <section id="formacion">
+        <div class="block">
+          <h2>Formación</h2>
+          <dl class="fields">
+            <div class="field"><dt>2021 a 2026</dt><dd>Ingeniería de Software, Institución Universitaria Pascual Bravo</dd></div>
+            <div class="field"><dt>2021 a 2023</dt><dd>Tecnología en Desarrollo de Software, Institución Universitaria Pascual Bravo</dd></div>
+            <div class="field"><dt>Certificados</dt><dd><a href="Certificados/MongoDB.pdf" target="_blank" rel="noopener">MongoDB</a>, <a href="Certificados/GIT+GitHub.pdf" target="_blank" rel="noopener">Git y GitHub</a>, <a href="Certificados/Competencias%20clave.pdf" target="_blank" rel="noopener">Competencias clave</a></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="block">
+          <h2>Contacto</h2>
+          <div>
+            <p class="contact-line"><a href="mailto:andres40106@gmail.com">andres40106@gmail.com</a></p>
+            <p style="margin-top:18px; color: var(--ink-soft);">También en <a href="https://www.linkedin.com/in/andr36s/" target="_blank" rel="noopener">LinkedIn</a> y <a href="https://github.com/andr36s" target="_blank" rel="noopener">GitHub</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Andrés Felipe Gómez Castaño, Medellín, Colombia</span>
+      <a href="https://github.com/andr36s/andr36s.github.io" target="_blank" rel="noopener">Código de este sitio</a>
+    </footer>
+  </div>
   <script>
-    (function () {
-      var els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.12 });
-      els.forEach(function (e) { io.observe(e); });
-    })();
+    document.documentElement.classList.add('is-validating');
   </script>
 </body>
 </html>
